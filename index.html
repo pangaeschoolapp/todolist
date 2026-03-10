@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bumblebee">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@2.6.0/dist/full.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2/dist/tailwind.min.css" rel="stylesheet" type="text/css" />
+    <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://bit.ly/fontiton5" type="text/css" charset="utf-8" />
+    <style type="text/css">
+        body {
+            font-family: 'line_seed_sans_th';
+        }
+
+            {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        :root {
+            --color-primary: #5a78ff;
+            --color-secondary: #0957ff;
+        }
+
+        body {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .author-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            margin: 0 50px;
+            min-width: 500px;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 20px;
+        }
+
+        .container header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .alert-message {
+            width: 100%;
+            transition: all 0.3s ease;
+            transform: scale(0.9);
+        }
+
+        .alert-message.show {
+            display: block;
+            transform: scale(1);
+        }
+
+        .alert-message.hide {
+            display: none;
+        }
+
+        header .input-section {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .input-section input {
+            margin-right: 10px;
+            max-width: 100%;
+        }
+
+        .todos-filter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            margin-bottom: 10px;
+        }
+
+        .todos-list {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 100%;
+            max-height: 54vh;
+            overflow-y: auto;
+            width: 100%;
+        }
+
+        .todos-list .todo-item {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1px;
+            width: 100%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .todo-item p {
+            margin-right: 10px;
+        }
+
+        .todo-item .todo-actions {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: end;
+            width: 30%;
+            height: 100%;
+        }
+
+        .todo-actions button:not(:last-child) {
+            margin-right: 10px;
+        }
+
+        .theme-switcher {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+        }
+
+        /* Responsive */
+        @media only screen and (max-width: 530px) {
+            .container {
+                margin: 0 20px;
+                max-width: 96%;
+                min-width: 96%;
+            }
+        }
+    </style>
+    <title>Panda Todo List</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Todo List</h1>
+            <div class="stat-figure text-secondary">
+                <div class="avatar online">
+                    <div class="w-16 rounded-full">
+                        <img src="https://sv1.picz.in.th/images/2023/03/17/eHZLft.png" id="profileurl" />
+                    </div>
+                </div>
+            </div>
+            <div class="stat-title" id="displaynamefield">displayName</div>
+            <div class="stat-desc">รายการบันทึกต่างๆของคุณ</div>
+            <div class="stats shadow">
+
+
+
+                <div class="stat">
+
+                    <div class="stat-value">เปิดรอบที่ <span id="counter">0</span></div>
+
+                </div>
+
+            </div>
+            <br>
+            <!-- Error message -->
+            <div class="alert-message">
+
+            </div>
+
+            <div class="input-section">
+                <input type="text" placeholder="โปรดเพิ่มรายการของคุณ . . ."
+                    class="input input-bordered input-secondary w-full max-w-xs" />
+                <button class="btn btn-secondary add-task-button">
+                    <i class="bx bx-plus bx-sm"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="todos-filter">
+
+
+            <button class="btn btn-secondary delete-all-btn">
+                Delete All
+            </button>
+        </div>
+
+        <ul class="todos-list">
+            <li class="todo-item">
+                <span class="todo-text">ระบบไม่มีปัญหา</span>
+            </li>
+
+
+        </ul>
+    </div>
+
+    <!--Theme switcher-->
+    <div class="theme-switcher">
+        <div class="dropdown dropdown-left">
+            <label tabindex="0" class="btn m-1">
+                <i class='bx bxs-palette bx-sm'></i>
+            </label>
+            <ul tabindex="0" class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52">
+                <li class="theme-item" theme="cupcake"><a>cupcake</a></li>
+                <li class="theme-item" theme="dark"><a>dark</a></li>
+                <li class="theme-item" theme="light"><a>light</a></li>
+                <li class="theme-item" theme="bumblebee"><a>bumblebee</a></li>
+                <li class="theme-item" theme="synthwave"><a>synthwave</a></li>
+                <li class="theme-item" theme="halloween"><a>halloween</a></li>
+                <li class="theme-item" theme="fantasy"><a>fantasy</a></li>
+                <li class="theme-item" theme="dracula"><a>dracula</a></li>
+                <li class="theme-item" theme="aqua"><a>aqua</a></li>
+                <li class="theme-item" theme="luxury"><a>luxury</a></li>
+                <li class="theme-item" theme="night"><a>night</a></li>
+                <li class="theme-item" theme="corporate"><a>corporate</a></li>
+                <li class="theme-item" theme="emerald"><a>emerald</a></li>
+                <li class="theme-item" theme="coffee"><a>coffee</a></li>
+                <li class="theme-item" theme="retro"><a>retro</a></li>
+                <li class="theme-item" theme="lofi"><a>lofi</a></li>
+                <li class="theme-item" theme="pastel"><a>pastel</a></li>
+                <li class="theme-item" theme="wireframe"><a>wireframe</a></li>
+                <li class="theme-item" theme="cmyk"><a>cmyk</a></li>
+                <li class="theme-item" theme="autumn"><a>autumn</a></li>
+                <li class="theme-item" theme="business"><a>business</a></li>
+                <li class="theme-item" theme="acid"><a>acid</a></li>
+                <li class="theme-item" theme="lemonade"><a>lemonade</a></li>
+                <li class="theme-item" theme="winter"><a>winter</a></li>
+
+            </ul>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script>
+        const task_input = document.querySelector('input');
+        const add_btn = document.querySelector('.add-task-button');
+        const todos_list = document.querySelector('.todos-list');
+        const alert_message = document.querySelector('.alert-message');
+        const delete_all_btn = document.querySelector('.delete-all-btn');
+
+
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        window.addEventListener('DOMContentLoaded', showAllTodos);
+
+        //get random unique id
+        function getRandomId() {
+            return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        }
+
+        function addToDo(task_input) {
+            let task = {
+                id: getRandomId(),
+                task: task_input.value,
+                completed: false
+            }
+            todos.push(task);
+        }
+
+        task_input.addEventListener('keyup', (e) => {
+            if (e.keyCode === 13 && task_input.value.length > 0) {
+                addToDo(task_input);
+                saveToLocalStorage();
+                task_input.value = '';
+                showAllTodos();
+            }
+        });
+
+        add_btn.addEventListener('click', () => {
+            if (task_input.value === '') {
+                showAlertMessage('โปรดพิมพ์รายการ', 'error');
+            } else {
+                addToDo(task_input);
+                saveToLocalStorage();
+                showAllTodos();
+                task_input.value = '';
+                showAlertMessage('ทำการเพิ่มรายการเรียบร้อยแล้ว', 'success');
+            }
+        });
+
+        delete_all_btn.addEventListener('click', clearAllTodos);
+
+        //show all todos
+        function showAllTodos() {
+            todos_list.innerHTML = '';
+            todos.forEach((todo) => {
+                todos_list.innerHTML += `
+            <li class="todo-item" data-id="${todo.id}">
+                <p class="task-body">
+                    ${todo.task}
+                </p>
+                <div class="todo-actions">
+                    <button class="btn btn-success" onclick="editTodo('${todo.id}')">
+                        <i class="bx bx-edit-alt bx-sm"></i>    
+                    </button>
+                    <button class="btn btn-error" onclick="deleteTodo('${todo.id}')">
+                        <i class="bx bx-trash bx-sm"></i>
+                    </button>
+                </div>
+            </li>
+        `;
+            });
+        }
+
+        //save todos to local storage
+        function saveToLocalStorage() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        //show alert message
+        function showAlertMessage(message, type) {
+            let alert_box = `
+        <div class="alert alert-${type} shadow-lg mb-5 w-full">
+            <div>
+                <span>
+                    ${message}
+                </span>
+            </div>
+        </div>
+    `
+            alert_message.innerHTML = alert_box;
+            alert_message.classList.remove('hide');
+            alert_message.classList.add('show');
+            setTimeout(() => {
+                alert_message.classList.remove('show');
+                alert_message.classList.add('hide');
+            }, 3000);
+        }
+
+        //delete todo
+        function deleteTodo(id) {
+            Swal.fire({
+                title: 'คุณแน่ใจแล้วใช่มั้ย?',
+                text: "คุณกำลังจะทำการลบ Todo List นี้",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    todos = todos.filter(todo => todo.id !== id);
+                    saveToLocalStorage();
+                    showAlertMessage('ดำเนินการลบสำเร็จ', 'success');
+                    showAllTodos();
+                }
+            })
+
+        }
+
+        //edit todo
+        function editTodo(id) {
+            let todo = todos.find(todo => todo.id === id);
+            task_input.value = todo.task;
+            todos = todos.filter(todo => todo.id !== id);
+            add_btn.innerHTML = "<i class='bx bx-check bx-sm'></i>";
+            saveToLocalStorage();
+            add_btn.addEventListener('click', () => {
+                add_btn.innerHTML = "<i class='bx bx-plus bx-sm'></i>";
+                showAlertMessage('ทำการแก้ไขรายการเรียบร้อยแล้ว', 'success');
+            });
+        }
+
+        //clear all todos
+        function clearAllTodos() {
+            if (todos.length > 0) {
+                Swal.fire({
+                    title: 'คุณแน่ใจแล้วใช่มั้ย?',
+                    text: "คุณกำลังจะทำการลบ Todo List ทั้งหมดนะ",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        todos = [];
+                        saveToLocalStorage();
+                        showAlertMessage('ทำการลบรายการทั้งหมดแล้ว', 'success');
+                        showAllTodos();
+
+                    }
+                })
+
+            } else {
+                showAlertMessage('ไม่มี Todo List ที่ต้องลบ', 'error');
+            }
+        }
+        const themes = document.querySelectorAll('.theme-item');
+        const html = document.querySelector('html');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const theme = localStorage.getItem('theme');
+            if (theme) {
+                html.setAttribute('data-theme', theme);
+            }
+        });
+
+
+        themes.forEach(theme => {
+            theme.addEventListener('click', () => {
+                const theme_name = theme.getAttribute('theme');
+                console.log(theme_name);
+                html.setAttribute('data-theme', theme_name);
+                saveTheme(theme_name);
+            });
+        });
+
+        //save theme to local storage
+        function saveTheme(theme_name) {
+            localStorage.setItem('theme', theme_name);
+        }
+
+        //get theme from local storage
+        function getTheme() {
+            return localStorage.getItem('theme');
+        }
+    </script>
+    <script>
+        if (localStorage.counter) {
+
+            var counter = parseInt(localStorage.counter);
+        } else {
+
+            var counter = 0;
+        }
+
+
+        function incrementCounter() {
+            counter++;
+            document.getElementById("counter").textContent = counter;
+
+
+            localStorage.counter = counter;
+        }
+
+
+        incrementCounter();
+    </script>
+    <script>
+        var userId = "";
+
+        window.onload = function () {
+            initializeLiff("2005655570-pAA2WNQ7");
+        };
+
+        function initializeLiff(myLiffId) {
+            liff
+                .init({
+                    liffId: myLiffId
+                })
+                .then(() => {
+
+                    if (!liff.isInClient() && !liff.isLoggedIn()) {
+                        window.alert("กรุณาเข้าสู่ระบบบัญชี LINE ของคุณ");
+                        liff.login();
+                    } else {
+
+                        liff.getProfile().then(function (profile) {
+                            document.getElementById('profileurl').src = '' + profile.pictureUrl
+                            document.getElementById('displaynamefield').textContent = '' + profile.displayName;
+
+                            userId = profile.userId;
+                            if (!liff.isInClient()) {
+
+                            }
+                        }).catch(function (error) {
+                            window.alert('Error getting profile: ' + error);
+                        })
+                    }
+
+                })
+                .catch((err) => {
+                    document.getElementById('displaynamefield').textContent = err;
+                });
+        }
+
+    </script>
+</body>
+
+</html>
